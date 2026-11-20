@@ -37,9 +37,12 @@ public sealed class BluetoothModulTests : IDisposable
     }
 
     (string Ausgabe, Status Status, SchrittErgebnis Ergebnis) Lauf(string modulId, string nm = "active", string powered = "yes",
-        string rfkill = "0: hci0: Bluetooth\n\tSoft blocked: no\n\tHard blocked: no", string dmesg = "", string scan = "", string? dmesgNachher = null, string uptime = "100.00 50.00", string bekannt = "")
+        string rfkill = "0: hci0: Bluetooth\n\tSoft blocked: no\n\tHard blocked: no", string dmesg = "", string scan = "", string? dmesgNachher = null, string uptime = "100.00 50.00", string bekannt = "", string btmgmt = "", string hciconfig = "")
     {
         Attrappe("systemctl", $"echo {nm}\n");
+        // btmgmt und hciconfig gibt es auch auf dem Entwicklungsrechner: Die Attrappen verhindern, dass der echte Controller gelesen wird.
+        Attrappe("btmgmt", $"cat <<'EOF'\n{btmgmt}\nEOF\n");
+        Attrappe("hciconfig", $"cat <<'EOF'\n{hciconfig}\nEOF\n");
         Attrappe("rfkill", $"cat <<'EOF'\n{rfkill}\nEOF\n");
         // Mit dmesgNachher liefert die Attrappe beim ersten Aufruf dmesg, danach dmesgNachher (der Adapter ist zwischendurch abgestürzt).
         var zaehler = Path.Combine(_wurzel, "dmesg-aufrufe");
@@ -193,6 +196,40 @@ public sealed class BluetoothModulTests : IDisposable
         // Dieselben Zurücksetzungen, aber vor wenigen Minuten: Alarm
         var frisch = "[99700.1] Bluetooth: hci4: command tx timeout\n[99700.1] Bluetooth: hci4: Resetting usb device.\n[99800.0] Bluetooth: hci5: Resetting usb device.\n[99900.0] Bluetooth: hci5: Resetting usb device.";
         Assert.Contains("BT_INSTABIL", Lauf(Adapter, dmesg: frisch, uptime: "100000.00 90000.00").Ausgabe);
+    }
+
+    [Theory]
+    [InlineData(9, "5.0")]
+    [InlineData(10, "5.1")]
+    [InlineData(13, "5.4")]
+    [InlineData(14, "6.0")]
+    public void Die_Bluetooth_Version_des_Controllers_wird_angezeigt(int code, string version)
+    {
+        Controller();
+        var r = Lauf(Adapter, btmgmt: $"Index list with 1 item\nhci0:\tPrimary controller\n\taddr 00:11:22:33:44:55 version {code} manufacturer 93 class 0x7c0104");
+        Assert.Contains($"Bluetooth-Version laut Controller: {version}", r.Ausgabe);
+        Assert.Contains("Angaben auf der Verpackung können höher sein", r.Ausgabe);
+        Assert.Equal(Status.Ok, r.Status);
+    }
+
+    [Fact]
+    public void Die_Version_kommt_notfalls_von_hciconfig_und_unbekannte_Codes_werden_nicht_geraten()
+    {
+        Controller();
+        Assert.Contains("Bluetooth-Version laut Controller: 5.2", Lauf(Adapter, hciconfig: "hci0:\tType: Primary  Bus: USB\n\tHCI Version: 5.2 (0xb)  Revision: 0x1\n\tLMP Version: 5.2 (0xb)").Ausgabe);
+        Assert.Contains("Bluetooth-Version laut Controller: unbekannt (Code 99)", Lauf(Adapter, btmgmt: "hci0:\n\taddr 00:11:22:33:44:55 version 99 manufacturer 93").Ausgabe);
+        Assert.DoesNotContain("Bluetooth-Version", Lauf(Adapter).Ausgabe);                       // ohne lesbare Angabe keine Zeile
+    }
+
+    [Fact]
+    public void Ein_Controller_vor_Bluetooth_5_bekommt_einen_Hinweis()
+    {
+        Controller();
+        var r = Lauf(Adapter, btmgmt: "hci0:\n\taddr 00:11:22:33:44:55 version 8 manufacturer 15");
+        Assert.Contains("Bluetooth-Version laut Controller: 4.2", r.Ausgabe);
+        Assert.Equal(Status.Ok, r.Status);                                       // eine ältere Version ist kein Defekt, der Hinweis steht aber im Bericht
+        Assert.True(Meldet(r.Ergebnis, "vor Bluetooth 5.0"));
+        Assert.False(Meldet(Lauf(Adapter, btmgmt: "hci0:\n\taddr 00:11:22:33:44:55 version 9 manufacturer 15").Ergebnis, "vor Bluetooth 5.0"));
     }
 
     [Fact]
