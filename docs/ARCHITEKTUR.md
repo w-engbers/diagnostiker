@@ -120,3 +120,9 @@ Stand 13.11.2026: Schritt 1 und 2 erledigt, Schritt 3 im Wesentlichen (Stick-Abb
   Autostart und Paketumfang so erreichen lassen.
 - **Lizenzen** der Werkzeuge und der Debian-Firmware, Quellenangebot, falls veröffentlicht wird.
 - **Windows-Seite:** unsignierte EXE (SmartScreen), nur am echten Stick zu prüfen.
+- **Idee Windows-Modul „Drucker“ (01.12.2026, vorgemerkt, nichts gebaut):** Für den Fehlerfall „der Drucker druckt nicht“ nur lesend in einem
+  Bericht zeigen: eingerichtete Drucker, Treiber, Anschlüsse, Standarddrucker (samt Einstellung, ob Windows ihn selbst verwaltet), doppelte Einträge,
+  Zustand des Druckdienstes, hängende Druckaufträge. Das bisherige Modul `umstieg.drucker` läuft nur im Live-System und beantwortet eine andere
+  Frage (läuft der Drucker unter Linux?). Das meiste zeigt Windows selbst, aber an mehreren Stellen; der Nutzen wäre die Zusammenfassung.
+  Vor dem Bau zu prüfen: ob es Fertiges gibt, das genügt, und welche Abfragen ohne Administratorrechte gehen. Der Bericht kann private Angaben
+  enthalten (z. B. Netzwerkadressen, Rechnernamen).
