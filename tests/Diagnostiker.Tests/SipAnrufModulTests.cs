@@ -172,7 +172,7 @@ public sealed class SipAnrufModulTests : IDisposable
         Anruf();
         _pwtop = Top(("R", 4800, 0, "Zoiper"));
         var aus = Lauf();
-        Assert.Contains("[OK] Anruf 1 (ausgehend): vom Gegenüber beziehungsweise Router angenommen (200 OK), ACK gesehen", aus);
+        Assert.Contains("[OK] Anruf 1 (ausgehend): vom Router beziehungsweise Gegenüber angenommen (200 OK), ACK gesehen", aus);
         Assert.Contains("[OK] Das Softphone nennt dem Router die richtige eigene Adresse", aus);
         Assert.Contains("[INFO] Vereinbarter Codec: G.722.", aus);
         Assert.Contains("[OK] Der Ton fließt in beide Richtungen: 600 Pakete zum Server und 600 vom Server", aus);
@@ -344,6 +344,23 @@ public sealed class SipAnrufModulTests : IDisposable
         Zum(1700000001, "INVITE sip:**610@192.0.2.1 SIP/2.0", "1 INVITE", Sdp(Eigen, 40000));
         Vom(1700000002, "SIP/2.0 488 Not Acceptable Here", "1 INVITE");
         Assert.Contains("Medienvereinbarung abgelehnt (der Codec passt nicht)", Lauf());
+    }
+
+    [Fact]
+    public void Eingehender_angenommener_Anruf_wird_dem_Softphone_zugeschrieben()
+    {
+        // Wie der echte Lauf am 23.12.2026: Anruf von einem anderen Telefon, das Softphone nimmt an.
+        Vom(1700000001, "INVITE sip:alice@192.0.2.50 SIP/2.0", "7 INVITE", Sdp(Router, 7078), "in1");
+        Zum(1700000001.1, "SIP/2.0 180 Ringing", "7 INVITE", callId: "in1");
+        Zum(1700000003, "SIP/2.0 200 OK", "7 INVITE", Sdp(Eigen, 40000), "in1");
+        Vom(1700000003.1, "ACK sip:alice@192.0.2.50 SIP/2.0", "7 ACK", callId: "in1");
+        Ton(600, 600);
+        Vom(1700000020, "BYE sip:alice@192.0.2.50 SIP/2.0", "8 BYE", callId: "in1");
+        var aus = Lauf();
+        Assert.Contains("[OK] Anruf 1 (eingehend): vom Softphone angenommen (200 OK), ACK gesehen, beendet (BYE).", aus);
+        Assert.Contains("[OK] Der Ton fließt in beide Richtungen: 600 Pakete zum Server und 600 vom Server", aus);
+        Assert.DoesNotContain("alice", aus);
+        Assert.Equal(Status.Ok, Bewerten(aus));
     }
 
     [Fact]

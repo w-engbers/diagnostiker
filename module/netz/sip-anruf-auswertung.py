@@ -205,8 +205,9 @@ def main():
             continue
         nr = "Anruf %d (%s)" % (n_anrufe, wer)
         if letzte == 200:
-            ausgabe("OK", "%s: vom Gegenüber beziehungsweise Router angenommen (200 OK)%s%s." % (
-                nr, ", ACK gesehen" if a["ack"] else "", ", beendet (BYE)" if a["bye"] else ""))
+            ausgabe("OK", "%s: %s (200 OK)%s%s." % (
+                nr, "vom Router beziehungsweise Gegenüber angenommen" if a["richtung"] == "aus" else "vom Softphone angenommen",
+                ", ACK gesehen" if a["ack"] else "", ", beendet (BYE)" if a["bye"] else ""))
         elif letzte in (486, 487, 603):
             ausgabe("INFO", "%s: %s (%d)." % (nr, CODE_TEXT[letzte], letzte))
         elif letzte is not None:
