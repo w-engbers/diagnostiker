@@ -2,7 +2,7 @@
   "id": "boot.startfaehigkeit",
   "titel": "Startfähigkeit der Datenträger (Bootloader, Partitionen, Systemdateien)",
   "gruppe": "Booten",
-  "beschreibung": "Prüft nur lesend, ob die eingebauten Datenträger startfähig aussehen: Partitionstabelle, EFI-Partition und Bootmanager, Windows-Systemdateien, Linux-Kernel und fstab, Boot-Menü der Firmware, passender Startmodus (UEFI/BIOS), BitLocker. Läuft im Live-System des Sticks.",
+  "beschreibung": "Prüft nur lesend, ob die eingebauten Datenträger startfähig aussehen: Partitionstabelle, EFI-Partition und Bootmanager, Windows-Systemdateien, Linux-Kernel und fstab, Boot-Menü der Firmware, passender Startmodus (UEFI/BIOS), BitLocker. Gibt zu Befunden Reparaturvorschläge mit Befehlen aus, führt aber nichts davon aus und schreibt nichts auf die Datenträger. Läuft im Live-System des Sticks.",
   "schnellpruefung": false,
   "schritte": [
     {
