@@ -127,7 +127,7 @@ Stand 13.11.2026: Schritt 1 und 2 erledigt, Schritt 3 im Wesentlichen (Stick-Abb
   Vor dem Bau zu prüfen: ob es Fertiges gibt, das genügt, und welche Abfragen ohne Administratorrechte gehen. Der Bericht kann private Angaben
   enthalten (z. B. Netzwerkadressen, Rechnernamen).
 - **Prüfmodule aus der Fehlersuche (Übergabe 21.12.2026):** (1) Ton `system.audio` – gebaut am 23.12.2026 (siehe ENTWICKLUNG.md), noch ohne Hardwaretest im Live-System
-  (Mikrofonpegel, Testton nach Ansage). (2) Internettelefonie (SIP) als Folgemodul: Grundprüfung ohne Root (Firewall wirklich an – `ENABLED=` statt `is-active` –,
+  (Mikrofonpegel, Testton nach Ansage). (2) Internettelefonie (SIP): **Grundprüfung `netz.sip` gebaut am 23.12.2026**; noch offen sind Testanruf und Gegenprobe. Die Grundprüfung deckt ab: ohne Root (Firewall wirklich an – `ENABLED=` statt `is-active` –,
   Namensauflösung IPv4/IPv6, Lauscher auf UDP 5060, zusätzliche Schnittstellen), danach nach Bestätigung ein Testanruf mit Paketzählung je RTP-Richtung (Root, Mitschnitt
   nach der Auswertung löschen, im Bericht keine Rufnummern oder Benutzernamen), im Live-System als Gegenprobe ein eigener SIP-Client (`baresip`, Zugangsdaten nur zur
   Laufzeit). (3) Ruhezustand (wer blockiert, was darf wecken; Linux und Windows) und (4) Paketverwaltung (doppelte Quellen, widersprüchliches `Signed-By`, `dpkg --audit`)

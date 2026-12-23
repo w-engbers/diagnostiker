@@ -1,0 +1,99 @@
+{
+  "id": "netz.sip",
+  "titel": "Internettelefonie (SIP): Grundprüfung",
+  "gruppe": "Netzwerk",
+  "beschreibung": "Prüft nur lesend und ohne Administratorrechte, warum ein Softphone (Zoiper, Linphone, Twinkle …) am Router nicht klappt: Firewall (ob wirklich eingeschaltet), Servername (IPv4 oder IPv6), Erreichbarkeit des Routers, Weg über ein VPN, weitere Netzschnittstellen, Programm auf UDP 5060, laufende Softphones und deren Audio-Einstellung. Ruft nicht an und fragt weder Rufnummern noch Kennwörter ab. Das Softphone vorher starten. Für den Ton die Prüfung „Ton“ während eines Anrufs ausführen.",
+  "schnellpruefung": false,
+  "parameter": [
+    {
+      "name": "server",
+      "frage": "Server des IP-Telefons (Name oder IPv4-Adresse des Routers, z. B. fritz.box oder 192.168.178.1). Nur Name oder Adresse, keine Zugangsdaten:",
+      "standard": "fritz.box"
+    }
+  ],
+  "schritte": [
+    {
+      "titel": "Internettelefonie (Windows)",
+      "os": "windows",
+      "befehl": "powershell.exe",
+      "kodierung": "utf8",
+      "argumente": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Write-Output 'NUR_LINUX'"
+      ],
+      "regeln": [
+        {
+          "typ": "enthaelt",
+          "wert": "NUR_LINUX",
+          "status": "Uebersprungen",
+          "meldung": "Die Prüfung der Internettelefonie gibt es bisher nur für Linux."
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[FEHLER]",
+          "status": "Fehler",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[WARNUNG]",
+          "status": "Warnung",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[OK]",
+          "status": "Ok",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[INFO]",
+          "status": "Info",
+          "meldung": ""
+        }
+      ]
+    },
+    {
+      "titel": "Internettelefonie (SIP)",
+      "os": "linux",
+      "befehl": "sh",
+      "argumente": [
+        "{module}/netz/sip.sh",
+        "{server}"
+      ],
+      "timeoutSekunden": 60,
+      "zeigeAusgabe": true,
+      "regeln": [
+        {
+          "typ": "enthaelt",
+          "wert": "[FEHLER]",
+          "status": "Fehler",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[WARNUNG]",
+          "status": "Warnung",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[OK]",
+          "status": "Ok",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[INFO]",
+          "status": "Info",
+          "meldung": ""
+        }
+      ]
+    }
+  ]
+}

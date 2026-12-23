@@ -35,6 +35,18 @@ Tests: `AudioModulTests` (Attrappen für `pw-dump`, `pw-top`, `pactl`, `amixer`)
 **der Fehlerfall „Strom angemeldet, aber stumm“ ist nur mit nachgebauter Ausgabe getestet**, am echten Gerät steht das noch aus. Windows: bisher übersprungen.
 Grundlage für spätere Module (Prüfung der Internettelefonie, Mikrofon-/Lautsprechertest im Live-System).
 
+## Modul Internettelefonie (`netz.sip`, Grundprüfung)
+
+`module/netz/sip.sh [Server]` prüft ohne Administratorrechte und ohne anzurufen, warum ein Softphone am Router (zum Beispiel Fritz!Box) nicht klappt:
+Auflösung des Servernamens (nur IPv6 ist eine Warnung, der Bericht nennt keine IPv6-Adressen), Ping, Weg zum Router (VPN-Schnittstelle = Warnung), weitere aktive
+Schnittstellen wie `docker0`, Firewall (**maßgeblich ist `ENABLED=` in `/etc/ufw/ufw.conf`**, nicht `systemctl is-active ufw`, das auch bei ausgeschalteter Firewall „active“ meldet;
+eingeschaltet = Warnung mit Regel nur für die Router-Adresse; firewalld; nftables/iptables nur mit Root lesbar, daher nur ein Hinweis), Programm auf UDP 5060 (`ss`),
+laufende Softphones (über `/proc`) mit der Frage, ob sie `PULSE_LATENCY_MSEC` gesetzt haben, und Autostart-Einträge von Softphones. Der Server kommt aus einer Dialogfrage
+(Standard `fritz.box`, nur Zeichen für Namen oder Adressen; keine Zugangsdaten, Rufnummern oder Benutzernamen werden abgefragt oder ausgegeben).
+Tests: `SipModulTests` (Attrappen für `getent`, `ping`, `ip`, `ss`, `systemctl`; nachgebautes `/proc` und `/etc`). Am echten Rechner (Zoiper an einer Fritz!Box) geprüft,
+auch die ufw-Falle. **Noch nicht gebaut:** Testanruf mit Mitschnitt und Zählung der Sprachpakete je Richtung (Root, nach Bestätigung) und die Gegenprobe mit eigenem
+SIP-Client im Live-System. Windows: bisher übersprungen.
+
 ## Aufbau des Sticks
 
 ```
