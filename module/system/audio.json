@@ -1,0 +1,91 @@
+{
+  "id": "system.audio",
+  "titel": "Ton: Geräte, Lautstärke, fließen Daten?",
+  "gruppe": "System",
+  "beschreibung": "Prüft nur lesend, warum ein Programm keinen Ton gibt oder nichts aufnimmt: Audioserver (PipeWire, PulseAudio oder nur ALSA), Standardgeräte (Lautsprecher, Kopfhörer, Mikrofon), stumm geschaltet oder auf 0, falsches Ausgabegerät (zum Beispiel HDMI statt Lautsprecher) und ob in den Strömen der Programme wirklich Daten fließen. Spielt selbst keinen Ton. Ein Programm, das Ton ausgeben oder aufnehmen soll, vorher starten (zum Beispiel einen Anruf beginnen).",
+  "schnellpruefung": false,
+  "schritte": [
+    {
+      "titel": "Ton (Windows)",
+      "os": "windows",
+      "befehl": "powershell.exe",
+      "kodierung": "utf8",
+      "argumente": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Write-Output 'NUR_LINUX'"
+      ],
+      "regeln": [
+        {
+          "typ": "enthaelt",
+          "wert": "NUR_LINUX",
+          "status": "Uebersprungen",
+          "meldung": "Die Audio-Prüfung gibt es bisher nur für Linux (Live-System des Sticks oder installiertes Linux)."
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[FEHLER]",
+          "status": "Fehler",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[WARNUNG]",
+          "status": "Warnung",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[OK]",
+          "status": "Ok",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[INFO]",
+          "status": "Info",
+          "meldung": ""
+        }
+      ]
+    },
+    {
+      "titel": "Ton",
+      "os": "linux",
+      "befehl": "sh",
+      "argumente": [
+        "{module}/system/audio.sh"
+      ],
+      "timeoutSekunden": 60,
+      "zeigeAusgabe": true,
+      "regeln": [
+        {
+          "typ": "enthaelt",
+          "wert": "[FEHLER]",
+          "status": "Fehler",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[WARNUNG]",
+          "status": "Warnung",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[OK]",
+          "status": "Ok",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[INFO]",
+          "status": "Info",
+          "meldung": ""
+        }
+      ]
+    }
+  ]
+}

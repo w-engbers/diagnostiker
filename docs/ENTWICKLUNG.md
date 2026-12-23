@@ -25,6 +25,16 @@ docs/                   Architektur und weitere Dokumentation
 - `zeigeAusgabe: true` übernimmt die Ausgabezeilen ins Ergebnis.
 - Konvention: Skripte geben **Marker** aus (`GATEWAY_STUMM`, `DNS_FEHLER` …), die Regeln prüfen die Marker statt sprachabhängiger Ausgabe.
 
+## Modul Ton (`system.audio`)
+
+`module/system/audio.sh` (mit `audio-pipewire.py`, nur Standardbibliothek) prüft nur lesend, ohne Ton zu spielen: Audioserver (PipeWire über `pw-dump` und `pw-top -b`,
+PulseAudio über `pactl`, sonst nur ALSA über `/proc/asound` und `amixer`), Standard-Ausgabe und -Aufnahme (stumm, Pegel 0, HDMI statt Lautsprecher) und je
+Programm, ob der Strom wirklich Daten führt (Zustand „running“, aber Puffergröße 0 oder keine Verbindung zu einem Gerät). `pactl` wird nicht vorausgesetzt (auf frischem
+Ubuntu mit PipeWire fehlt es). Für Programme, die über die Pulse-Schnittstelle von PipeWire arbeiten und stumm bleiben, nennt der Bericht `PULSE_LATENCY_MSEC=30`.
+Tests: `AudioModulTests` (Attrappen für `pw-dump`, `pw-top`, `pactl`, `amixer`). Am echten PipeWire-System geprüft (Ausgabe und laufender Strom);
+**der Fehlerfall „Strom angemeldet, aber stumm“ ist nur mit nachgebauter Ausgabe getestet**, am echten Gerät steht das noch aus. Windows: bisher übersprungen.
+Grundlage für spätere Module (Prüfung der Internettelefonie, Mikrofon-/Lautsprechertest im Live-System).
+
 ## Aufbau des Sticks
 
 ```
