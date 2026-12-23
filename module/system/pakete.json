@@ -1,0 +1,99 @@
+{
+  "id": "system.pakete",
+  "titel": "Paketverwaltung (apt): Quellen, Schlüssel, unterbrochene Vorgänge",
+  "gruppe": "System",
+  "beschreibung": "Prüft nur lesend, warum „apt update“ oder Installationen nicht gehen (Debian, Ubuntu, Linux Mint): doppelte Paketquellen, widersprüchliches Signed-By (Fehler „Conflicting values set for option Signed-By“, danach gibt es keine Updates mehr), fehlende oder abgelaufene Schlüssel, Quellen mit altem Release-Namen nach einem Upgrade, Installationsmedium oder ungeprüfte Quellen, unerreichbare Server, unterbrochene dpkg-Vorgänge, gehaltene Pakete und zu wenig freien Platz. Fragt außerdem apt selbst (ohne Administratorrechte). Ändert nichts: Abhilfen werden nur vorgeschlagen. Geprüft wird das laufende System, nicht ein eingebautes Linux auf der Platte.",
+  "schnellpruefung": false,
+  "parameter": [
+    {
+      "name": "online",
+      "frage": "Soll geprüft werden, ob die Paketserver im Netz erreichbar sind (ja oder nein)? Es wird nur eine Verbindung aufgebaut, nichts heruntergeladen:",
+      "standard": "ja"
+    }
+  ],
+  "schritte": [
+    {
+      "titel": "Paketverwaltung (Windows)",
+      "os": "windows",
+      "befehl": "powershell.exe",
+      "kodierung": "utf8",
+      "argumente": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Write-Output 'NUR_LINUX'"
+      ],
+      "regeln": [
+        {
+          "typ": "enthaelt",
+          "wert": "NUR_LINUX",
+          "status": "Uebersprungen",
+          "meldung": "Die Prüfung der Paketverwaltung gibt es nur für Linux mit apt."
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[FEHLER]",
+          "status": "Fehler",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[WARNUNG]",
+          "status": "Warnung",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[OK]",
+          "status": "Ok",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[INFO]",
+          "status": "Info",
+          "meldung": ""
+        }
+      ]
+    },
+    {
+      "titel": "Paketverwaltung (apt)",
+      "os": "linux",
+      "befehl": "sh",
+      "argumente": [
+        "{module}/system/pakete.sh",
+        "{online}"
+      ],
+      "timeoutSekunden": 150,
+      "zeigeAusgabe": true,
+      "regeln": [
+        {
+          "typ": "enthaelt",
+          "wert": "[FEHLER]",
+          "status": "Fehler",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[WARNUNG]",
+          "status": "Warnung",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[OK]",
+          "status": "Ok",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[INFO]",
+          "status": "Info",
+          "meldung": ""
+        }
+      ]
+    }
+  ]
+}

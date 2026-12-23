@@ -58,8 +58,24 @@ Das Protokoll braucht Leserechte (Gruppe `systemd-journal`), sonst steht ein Hin
 (`systemd-inhibit --what=sleep …`, Wegwerftest).
 Windows (`ruhezustand.ps1`, UTF-8 mit BOM, Administratorrechte): `powercfg /a`, `/requests`, `/waketimers`, `/devicequery wake_armed`, `/lastwake`. Weil `powercfg` übersetzt ausgibt,
 wertet das Skript nur sprachunabhängige Merkmale aus (Zustandskürzel (S3)/(S0, Markierungen [PROCESS]/[SERVICE]/[DRIVER], Reihenfolge der Abschnitte in `/requests`).
-**Die Windows-Seite ist weder auf einem Windows-Rechner gelaufen noch automatisch getestet** (kein PowerShell hier; getestet ist nur BOM und Manifest-Eintrag): erst am echten Gerät prüfen.
+**Die Windows-Seite lief am 23.12.2026 an einem echten Windows-11-Rechner** (Modern Standby ohne S3), ohne und mit künstlicher Systemanforderung und Weck-Timer. Dabei fanden sich drei Fehler, die auf Linux nicht prüfbar waren: typografische Anführungszeichen („ “ ”) beenden in PowerShell eine Zeichenkette (Test `Windows_Skript_enthaelt_keine_typografischen_Anfuehrungszeichen`), der Programmname des Weck-Timers enthielt den ganzen Satz, und ein leerer Aufwachverlauf wurde als Meldung ausgegeben. Nicht geprüft ist eine Windows-Sprache außer Deutsch.
 Tests: `RuhezustandModulTests` (Attrappen für `systemctl`, `busctl`, `journalctl`; nachgebautes `/sys` und `/etc`).
+
+## Modul Paketverwaltung (`system.pakete`)
+
+Nur Linux mit apt (Debian, Ubuntu, Linux Mint), ohne Administratorrechte, ändert nichts: Abhilfen erscheinen nur als Vorschlag. Das Windows-Gegenstück ist ein Platzhalter („NUR_LINUX“). Aufbau:
+`pakete.sh [online]` (Rahmen, dpkg, apt) und `pakete-quellen.py` (Auswertung der Quellen, nur Standardbibliothek). Der Parameter `online` (Standard `ja`) schaltet die Erreichbarkeitsprüfung der Server ein, sie baut nur
+eine Verbindung auf und lädt nichts.
+Geprüft werden: **Widersprüchliches `Signed-By`** je Quelle und Suite (Fehler, bei dem „apt update“ abbricht), **doppelte Einträge** (Warnung), fehlende, unlesbare oder abgelaufene **Schlüsseldateien**
+(`gpg --show-keys` mit eigenem, leerem `GNUPGHOME`), **Release-Namen** aus einem früheren Upgrade (Systemquelle von Ubuntu oder Debian = Warnung, Fremdquelle = Information; eigene Suites wie `stable` zählen nicht),
+**cdrom:** als Quelle, **trusted=yes**, **apt-key-Altlast** (`/etc/apt/trusted.gpg`), **Erreichbarkeit der Server** (alle nicht auflösbar heißt „kein Netz“, kein Fehler je Server; bei eingestelltem Proxy entfällt sie),
+dazu `apt-get -o Debug::NoLocking=1 check` (läuft ohne Root, zeigt Quellen- und Abhängigkeitsfehler genau wie „apt update“), `dpkg --audit` (unterbrochene Vorgänge), `apt-mark showhold`, Alter der Paketlisten,
+laufende Paketvorgänge (nur Hinweis: die Sperre ist dann normal) und freier Platz auf `/boot` (unter 150 MB) und `/` (unter 500 MB). Quellen werden aus `sources.list` und `sources.list.d/*.list|*.sources` gelesen
+(Dateinamen wie bei apt: nur `[A-Za-z0-9_.-]`, Endung `.list` oder `.sources`), einzeilig und im deb822-Format, `Enabled: no` zählt nicht. Zugangsdaten in Adressen werden nie ausgegeben.
+**Am echten apt geprüft:** Zwei Quellen mit verschiedenem `Signed-By` ergeben genau den Fehler „Conflicting values set for option Signed-By …“, und das Modul nennt dieselben Dateien. Dagegen meldet apt bei „einmal gesetzt, einmal nicht gesetzt“
+**keinen Fehler** (in beiden Reihenfolgen nur „configured multiple times“), deshalb ist das nur ein Hinweis. Geprüft wird das laufende System, nicht ein eingebautes Linux auf der Platte (im Live-System also das Live-System).
+Nicht abgedeckt: andere Paketverwaltungen (dnf, pacman …), Snap und Flatpak, das Löschen von Schlüsseln oder Quellen.
+Tests: `PaketeModulTests` (24; nachgebautes `/etc`, `/var`, `/proc`, Attrappen für `apt-get`, `dpkg`, `apt-mark`, `df`, `gpg`, ein echter Lauscher auf dem Loopback für die Erreichbarkeit).
 
 ## Aufbau des Sticks
 
