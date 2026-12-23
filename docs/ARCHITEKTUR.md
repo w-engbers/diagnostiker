@@ -130,5 +130,16 @@ Stand 13.11.2026: Schritt 1 und 2 erledigt, Schritt 3 im Wesentlichen (Stick-Abb
   (Mikrofonpegel, Testton nach Ansage). (2) Internettelefonie (SIP): **Grundprüfung `netz.sip` gebaut am 23.12.2026**; noch offen sind Testanruf und Gegenprobe. Die Grundprüfung deckt ab: ohne Root (Firewall wirklich an – `ENABLED=` statt `is-active` –,
   Namensauflösung IPv4/IPv6, Lauscher auf UDP 5060, zusätzliche Schnittstellen), danach nach Bestätigung ein Testanruf mit Paketzählung je RTP-Richtung (Root, Mitschnitt
   nach der Auswertung löschen, im Bericht keine Rufnummern oder Benutzernamen), im Live-System als Gegenprobe ein eigener SIP-Client (`baresip`, Zugangsdaten nur zur
-  Laufzeit). (3) Ruhezustand `system.ruhezustand` – gebaut am 23.12.2026 (Linux am Gerät geprüft, Windows-Skript noch nicht auf Windows gelaufen) – und (4) Paketverwaltung (doppelte Quellen, widersprüchliches `Signed-By`, `dpkg --audit`)
+  Laufzeit). (3) Ruhezustand `system.ruhezustand` – gebaut am 23.12.2026 (Linux und Windows am Gerät geprüft, auch mit künstlichem Blocker und Weck-Timer) – und (4) Paketverwaltung (doppelte Quellen, widersprüchliches `Signed-By`, `dpkg --audit`)
   sind unabhängige Folgemodule.
+- **Idee Reparaturvorschläge für Startprobleme (23.12.2026, Konzept beschlossen, nichts gebaut):** Der Diagnostiker repariert heute nichts. Ein Reparaturweg soll
+  in drei Stufen entstehen. (1) **Genaue Diagnose** (Bestehendes: `boot.startfaehigkeit`, `boot.windows-start`) mit einem Befund wie „EFI-Partition leer“ oder
+  „Partitionstabelle beschädigt, Sicherungskopie am Plattenende vorhanden“. (2) **Reparaturvorschlag** mit Befehl und Erklärung, zunächst nur Anzeige. Mögliche Wege je Befund:
+  UEFI Windows `bcdboot`, UEFI Linux `grub-install` und `update-grub` im chroot, altes BIOS `bootrec` beziehungsweise `grub-install`, GPT aus der Sicherungskopie
+  (`sgdisk`), Dateisystem `fsck` beziehungsweise `chkdsk`. (3) **Ausführung nur nach doppelter Bestätigung:** erst Auswahl der Maßnahme nach Anzeige des Plans, dann eine
+  zweite Bestätigung mit Eingabe des Laufwerksnamens. Vorher wird die Partitionstabelle samt den ersten Sektoren gesichert (`sfdisk -d`, `dd` der ersten MiB) und die
+  Reparatur bricht ab, wenn die Sicherung nicht gelingt. **Verschlüsselte Laufwerke:** BitLocker: Startdateien auf der EFI-Partition liegen außerhalb der Verschlüsselung und
+  lassen sich neu schreiben, danach fragt Windows meist den 48-stelligen Wiederherstellungsschlüssel ab (vorher warnen, Schlüssel bereithalten, Reparatur innerhalb der Windows-Partition
+  nur mit Schlüssel). LUKS: ohne Kennwort ist weder Prüfung noch Reparatur möglich; bei defektem Kopfbereich nur aus einer Sicherung (`cryptsetup luksHeaderBackup`), die vorher
+  angeboten werden sollte. Das bricht bewusst mit dem Grundsatz „nichts auf Datenträger schreiben“, deshalb nur mit ausdrücklicher Auswahl. Reihenfolge: zuerst den Vorschlagsmodus
+  bauen, die Ausführung später gesondert entscheiden und an echten Defekten (Testabbild in QEMU, nie an einer fremden Platte) erproben.
