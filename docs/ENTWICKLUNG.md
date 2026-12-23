@@ -25,6 +25,10 @@ docs/                   Architektur und weitere Dokumentation
 - `zeigeAusgabe: true` übernimmt die Ausgabezeilen ins Ergebnis.
 - Konvention: Skripte geben **Marker** aus (`GATEWAY_STUMM`, `DNS_FEHLER` …), die Regeln prüfen die Marker statt sprachabhängiger Ausgabe.
 
+## Beta-Kennzeichnung
+
+Module, deren wichtigster Prüfweg noch nicht an einem echten Gerät gelaufen ist, tragen **„[Beta]“ im Titel** (sichtbar in der Liste und im Bericht) und einen Satz am Anfang der Beschreibung, was fehlt. Stand 23.12.2026: `system.audio` (der Fehlerfall „stumm“ nur nachgebaut), `netz.sip-anruf` (Fehlerfälle nur an künstlichen Aufnahmen), `netz.sip-gegenprobe` (nur am Prüfstand) und die Reparaturvorschläge in `boot.startfaehigkeit` (Zeilen „Vorschlag (Beta, …)“, die Prüfung selbst ist davon nicht betroffen). Die Kennzeichnung wird entfernt, sobald der Weg an einem echten Gerät erlebt wurde; die Doku des Moduls nennt dann das Datum.
+
 ## Modul Ton (`system.audio`)
 
 `module/system/audio.sh` (mit `audio-pipewire.py`, nur Standardbibliothek) prüft nur lesend, ohne Ton zu spielen: Audioserver (PipeWire über `pw-dump` und `pw-top -b`,

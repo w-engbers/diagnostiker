@@ -204,7 +204,7 @@ public sealed class StartVorschlagModulTests : IDisposable
         GesundesLinux();
         Datei("sda2/etc/fstab", "UUID=nicht-da / ext4 defaults 0 1\n");
         var aus = Lauf();
-        Assert.Contains("Vorschlag (wird NICHT ausgeführt): In der fstab des Systems auf /dev/sda2", aus);
+        Assert.Contains("Vorschlag (Beta, wird NICHT ausgeführt): In der fstab des Systems auf /dev/sda2", aus);
         Assert.Contains("Befehl: blkid", aus);
     }
 

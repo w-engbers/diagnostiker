@@ -12,11 +12,13 @@ begrijpelijk rapport over de schijf, het opstarten en het netwerk.
 
 ## Wat de stick controleert
 
-- **Opstarten:** start de computer wel, firmwaremodus, opstartproblemen van Windows
+- **Opstarten:** start de computer wel, firmwaremodus, opstartproblemen van Windows, beschadigde partitietabellen en ontbrekende opstartbestanden, met **herstelvoorstellen** (opdrachten en een herinnering aan een back-up; er wordt niets uitgevoerd)
 - **Schijf:** SMART-gezondheid van alle schijven, overzicht, versleuteling (BitLocker/LUKS)
-- **Netwerk:** adapters, bedrade en wifi-verbinding, Bluetooth, bereikbaarheid van internet
-- **Systeem:** hardware-inventaris, recente meldingen in het systeemlogboek
+- **Netwerk:** adapters, bedrade en wifi-verbinding, Bluetooth, bereikbaarheid van internet, internettelefonie (SIP: installatie controleren, testgesprek met pakkettelling, tegenproef met een eigen belprogramma)
+- **Systeem:** hardware-inventaris, recente meldingen in het systeemlogboek, geluid, slaapstand en ontwaken, pakketbeheer
 - **Overstappen:** geschiktheid voor Windows 11, printers, hardware-overzicht
+
+Modules met **[Beta]** in de titel zijn in hun belangrijkste controleweg nog niet op echte apparaten gebruikt (geluidsfouten, testgesprek en tegenproef van internettelefonie, herstelvoorstellen bij opstartproblemen). Zie hun oordeel als aanwijzing en meld wat je ziet. Testgesprek en tegenproef vragen beheerdersrechten en een bevestiging; bij de tegenproef typ je de inloggegevens van de IP-telefoon van de router pas op dat moment in, ze worden niet opgeslagen of in het rapport gezet. De tegenproef voert een echt gesprek (de gebelde hoort een testtoon); alarmnummers en nummers met extra kosten worden niet gekozen.
 
 De stick **verandert de gecontroleerde computer niet**, tenzij je een uitdrukkelijke vraag bevestigt. Elke sessie schrijft een rapport
 (`bericht.md` met ruwe gegevens) naar de stick.

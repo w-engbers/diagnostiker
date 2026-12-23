@@ -12,11 +12,13 @@ report on the disk, the boot process and the network.
 
 ## What the stick checks
 
-- **Boot:** can the machine start at all, firmware mode, Windows start problems
+- **Boot:** can the machine start at all, firmware mode, Windows start problems, damaged partition tables and missing boot files, with **repair suggestions** (commands and a backup reminder; nothing is executed)
 - **Disk:** SMART health of all drives, overview, encryption (BitLocker/LUKS)
-- **Network:** adapters, wired and Wi-Fi connection, Bluetooth, internet reachability
-- **System:** hardware inventory, recent system log entries
+- **Network:** adapters, wired and Wi-Fi connection, Bluetooth, internet reachability, internet telephony (SIP: setup check, test call with packet counting, counter-test with its own softphone)
+- **System:** hardware inventory, recent system log entries, sound, sleep and wake problems, package management
 - **Switching over:** Windows 11 readiness, printers, hardware summary
+
+Modules marked **[Beta]** have not yet been run on real hardware in their main diagnostic path (sound faults, the internet telephony test call and counter-test, and the repair suggestions for boot problems); treat their verdicts as hints and report what you see. The test call and the counter-test need administrator rights, a confirmation, and (counter-test) login data for the router's IP phone that you type in on the spot; they are never stored or written into the report. The counter-test places a real call (the other party hears a test tone); emergency numbers and premium-rate numbers are refused.
 
 The stick **does not change the machine it checks** unless you explicitly confirm a question. Every session writes a report
 (`bericht.md`, plus raw data) to the stick.

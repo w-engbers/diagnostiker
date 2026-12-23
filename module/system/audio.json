@@ -1,8 +1,8 @@
 {
   "id": "system.audio",
-  "titel": "Ton: Geräte, Lautstärke, fließen Daten?",
+  "titel": "[Beta] Ton: Geräte, Lautstärke, fließen Daten?",
   "gruppe": "System",
-  "beschreibung": "Prüft nur lesend, warum ein Programm keinen Ton gibt oder nichts aufnimmt: Audioserver (PipeWire, PulseAudio oder nur ALSA), Standardgeräte (Lautsprecher, Kopfhörer, Mikrofon), stumm geschaltet oder auf 0, falsches Ausgabegerät (zum Beispiel HDMI statt Lautsprecher) und ob in den Strömen der Programme wirklich Daten fließen. Spielt selbst keinen Ton. Ein Programm, das Ton ausgeben oder aufnehmen soll, vorher starten (zum Beispiel einen Anruf beginnen).",
+  "beschreibung": "Beta: Der Fall „Strom angemeldet, aber stumm“ ist noch nicht an einem echten Gerät erlebt worden. Prüft nur lesend, warum ein Programm keinen Ton gibt oder nichts aufnimmt: Audioserver (PipeWire, PulseAudio oder nur ALSA), Standardgeräte (Lautsprecher, Kopfhörer, Mikrofon), stumm geschaltet oder auf 0, falsches Ausgabegerät (zum Beispiel HDMI statt Lautsprecher) und ob in den Strömen der Programme wirklich Daten fließen. Spielt selbst keinen Ton. Ein Programm, das Ton ausgeben oder aufnehmen soll, vorher starten (zum Beispiel einen Anruf beginnen).",
   "schnellpruefung": false,
   "schritte": [
     {

@@ -12,11 +12,13 @@ klaren, verständlichen Bericht zu Platte, Startvorgang und Netzwerk.
 
 ## Was der Stick prüft
 
-- **Start:** Startet der Rechner überhaupt, Firmware-Modus, Startprobleme von Windows
+- **Start:** Startet der Rechner überhaupt, Firmware-Modus, Startprobleme von Windows, beschädigte Partitionstabellen und fehlende Startdateien, mit **Reparaturvorschlägen** (Befehle und Sicherungshinweis, es wird nichts ausgeführt)
 - **Platte:** SMART-Gesundheit aller Laufwerke, Übersicht, Verschlüsselung (BitLocker/LUKS)
-- **Netzwerk:** Adapter, Kabel- und WLAN-Verbindung, Bluetooth, Erreichbarkeit des Internets
-- **System:** Hardware-Inventar, jüngste Einträge im Systemprotokoll
+- **Netzwerk:** Adapter, Kabel- und WLAN-Verbindung, Bluetooth, Erreichbarkeit des Internets, Internettelefonie (SIP: Einrichtung prüfen, Testanruf mit Paketzählung, Gegenprobe mit eigenem Telefonprogramm)
+- **System:** Hardware-Inventar, jüngste Einträge im Systemprotokoll, Ton, Ruhezustand und Aufwachen, Paketverwaltung
 - **Umstieg:** Eignung für Windows 11, Drucker, Hardware-Übersicht
+
+Module mit **[Beta]** im Titel sind in ihrem wichtigsten Prüfweg noch nicht an echten Geräten gelaufen (Tonfehler, Testanruf und Gegenprobe der Internettelefonie, Reparaturvorschläge bei Startproblemen). Ihre Urteile sind Hinweise, bitte Beobachtungen zurückmelden. Testanruf und Gegenprobe brauchen Administratorrechte und eine Bestätigung; bei der Gegenprobe gibst du die Zugangsdaten des IP-Telefons am Router erst im Moment ein, sie werden weder gespeichert noch in den Bericht geschrieben. Die Gegenprobe führt einen echten Anruf (der Angerufene hört einen Testton), Notrufnummern und Nummern mit Zusatzkosten werden nicht gewählt.
 
 Der Stick **verändert den geprüften Rechner nicht**, es sei denn, eine ausdrückliche Rückfrage wird bestätigt. Jede Sitzung schreibt einen Bericht
 (`bericht.md` samt Rohdaten) auf den Stick.

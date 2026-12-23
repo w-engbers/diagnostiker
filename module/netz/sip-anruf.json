@@ -1,8 +1,8 @@
 {
   "id": "netz.sip-anruf",
-  "titel": "Internettelefonie (SIP): Testanruf mit Mitschnitt",
+  "titel": "[Beta] Internettelefonie (SIP): Testanruf mit Mitschnitt",
   "gruppe": "Netzwerk",
-  "beschreibung": "Nimmt auf Bestätigung während eines Testanrufs den Verkehr zwischen Rechner und Router auf und sagt im Klartext, wo das Telefonieren scheitert: Anmeldung, Anrufablauf (Antwortcodes), Ton-Adresse im SDP (Docker oder VPN), Codec und vor allem, ob der Ton in beide Richtungen fließt. Wird der Ton zum Server nicht geschickt, werden zugleich die Audioströme des Programms (pw-top) ausgewertet. Braucht Administratorrechte (tcpdump) und Linux. Aufgezeichnet wird nur der Verkehr mit dem Server; vom Ton nur die Paketköpfe. Der Mitschnitt wird nach der Auswertung gelöscht, im Bericht stehen keine Rufnummern und Benutzernamen. Ändert nichts am System.",
+  "beschreibung": "Beta: Anmeldung und Ton in beide Richtungen sind an einem echten Anruf geprüft, die Fehlerfälle (kein Ton in einer Richtung, Anmeldung scheitert, Docker oder VPN, TLS) bisher nur an künstlichen Aufnahmen. Nimmt auf Bestätigung während eines Testanrufs den Verkehr zwischen Rechner und Router auf und sagt im Klartext, wo das Telefonieren scheitert: Anmeldung, Anrufablauf (Antwortcodes), Ton-Adresse im SDP (Docker oder VPN), Codec und vor allem, ob der Ton in beide Richtungen fließt. Wird der Ton zum Server nicht geschickt, werden zugleich die Audioströme des Programms (pw-top) ausgewertet. Braucht Administratorrechte (tcpdump) und Linux. Aufgezeichnet wird nur der Verkehr mit dem Server; vom Ton nur die Paketköpfe. Der Mitschnitt wird nach der Auswertung gelöscht, im Bericht stehen keine Rufnummern und Benutzernamen. Ändert nichts am System.",
   "schnellpruefung": false,
   "parameter": [
     {

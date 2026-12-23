@@ -16,6 +16,8 @@ The window downloads the package files listed below by itself, verifies their si
 
 Requirements: Linux with a graphical desktop, a USB stick of 4 to 512 GiB, and the standard tools `sfdisk` (util-linux), `exfatprogs`, `udisks2` and `pkexec`.
 
+**New in this release:** modules for internet telephony (SIP setup check, test call with packet counting, counter-test with its own softphone), sound, sleep and wake problems and package management, and repair suggestions for boot problems (commands and a backup reminder; nothing is executed). The GPT check now notices a damaged main header that was silently repaired in memory. Modules marked **[Beta]** have not yet been run on real hardware in their main diagnostic path. The live system now also contains `baresip`, `tcpdump` and `python3-minimal`.
+
 The source code of this release is the repository at the tag of this release. Licensed under GPL-3.0.
 
 *Early test version. The stick manager speaks English, German and Dutch; the diagnostic program on the stick itself is in German only for now.*

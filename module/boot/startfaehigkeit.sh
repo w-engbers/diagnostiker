@@ -21,8 +21,8 @@ warn() { echo "[WARNUNG] $*"; NF=$((NF+1)); }
 fehl() { echo "[FEHLER] $*"; NF=$((NF+1)); }
 
 # Reparaturvorschläge (nur Text). Zähler über eine Datei, weil manche Prüfungen in Unterprozessen laufen.
-vorschlag() { echo "[INFO] Vorschlag (wird NICHT ausgeführt): $*"; echo x >> "$tmp/vs_alle"; echo x >> "$tmp/vs_platte"; }
-vorschlag_fw() { echo "[INFO] Vorschlag (wird NICHT ausgeführt): $*"; echo x >> "$tmp/vs_alle"; }   # Vorschlag ohne Schreiben auf die Platte (Firmware-Speicher, Windows-Reparaturumgebung, Einstellung): ohne Sicherungshinweis
+vorschlag() { echo "[INFO] Vorschlag (Beta, wird NICHT ausgeführt): $*"; echo x >> "$tmp/vs_alle"; echo x >> "$tmp/vs_platte"; }
+vorschlag_fw() { echo "[INFO] Vorschlag (Beta, wird NICHT ausgeführt): $*"; echo x >> "$tmp/vs_alle"; }   # Vorschlag ohne Schreiben auf die Platte (Firmware-Speicher, Windows-Reparaturumgebung, Einstellung): ohne Sicherungshinweis
 befehl()    { echo "[INFO]     Befehl: $*"; }
 # Nummer einer Partition (aus sysfs; in der Vorschau ein Platzhalter, wenn nicht lesbar)
 partnr() { n=$(cat "/sys/class/block/$(basename "$1")/partition" 2>/dev/null); echo "${n:-<Nummer>}"; }

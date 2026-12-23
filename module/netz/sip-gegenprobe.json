@@ -1,8 +1,8 @@
 {
   "id": "netz.sip-gegenprobe",
-  "titel": "Internettelefonie (SIP): Gegenprobe mit eigenem Telefon",
+  "titel": "[Beta] Internettelefonie (SIP): Gegenprobe mit eigenem Telefon",
   "gruppe": "Netzwerk",
-  "beschreibung": "Der Diagnostiker meldet sich mit einem eigenen SIP-Client (baresip) am Router an, ruft eine Nummer an (der Angerufene hört etwa 30 Sekunden einen Testton) und wertet den Verkehr wie der Testanruf aus. Klappt das, liegt ein Telefonieproblem an der Software des installierten Systems; klappt es nicht, an Router, Zugangsdaten, Firewall oder Netz. Braucht Administratorrechte, baresip und Linux. Zugangsdaten werden nur zur Laufzeit eingegeben, nur in einer Datei im Zwischenspeicher für Administratoren gehalten und danach gelöscht; im Bericht stehen keine Rufnummern, Benutzernamen oder Kennwörter. Notrufnummern und Nummern mit Zusatzkosten werden nie gewählt. Ändert nichts am System.",
+  "beschreibung": "Beta: Bisher nur an einem Prüfstand mit Wegwerf-Server getestet, noch nie gegen einen echten Router. Der Diagnostiker meldet sich mit einem eigenen SIP-Client (baresip) am Router an, ruft eine Nummer an (der Angerufene hört etwa 30 Sekunden einen Testton) und wertet den Verkehr wie der Testanruf aus. Klappt das, liegt ein Telefonieproblem an der Software des installierten Systems; klappt es nicht, an Router, Zugangsdaten, Firewall oder Netz. Braucht Administratorrechte, baresip und Linux. Zugangsdaten werden nur zur Laufzeit eingegeben, nur in einer Datei im Zwischenspeicher für Administratoren gehalten und danach gelöscht; im Bericht stehen keine Rufnummern, Benutzernamen oder Kennwörter. Notrufnummern und Nummern mit Zusatzkosten werden nie gewählt. Ändert nichts am System.",
   "schnellpruefung": false,
   "parameter": [
     {
