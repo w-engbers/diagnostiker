@@ -77,6 +77,23 @@ laufende Paketvorgänge (nur Hinweis: die Sperre ist dann normal) und freier Pla
 Nicht abgedeckt: andere Paketverwaltungen (dnf, pacman …), Snap und Flatpak, das Löschen von Schlüsseln oder Quellen.
 Tests: `PaketeModulTests` (24; nachgebautes `/etc`, `/var`, `/proc`, Attrappen für `apt-get`, `dpkg`, `apt-mark`, `df`, `gpg`, ein echter Lauscher auf dem Loopback für die Erreichbarkeit).
 
+## Modul Testanruf (`netz.sip-anruf`)
+
+Stufe 2 der Internettelefonie-Prüfung (Stufe 1 ist `netz.sip`, ohne Root). Nur Linux, **braucht Administratorrechte** (`tcpdump`; wie bei jedem Schritt mit `admin: true` läuft er nur, wenn der Diagnostiker mit `sudo` gestartet wurde)
+und eine **ausdrückliche Bestätigung**: Der Parameter `bereit` (Standard „nein“) trägt die Anleitung („ja“ antworten, dann anrufen, annehmen, 10 Sekunden sprechen, auflegen); jede andere Antwort nimmt nichts auf.
+Aufbau: `sip-anruf.sh <Server> <Sekunden> <bereit>` (Aufnahme) und `sip-anruf-auswertung.py` (Urteil).
+**Aufnahme:** zwei `tcpdump` parallel (30 bis 600 Sekunden, Standard 120): SIP (Port 5060/5061, TCP und UDP) mit Inhalt und der Tonstrom **nur mit den ersten 56 Bytes je Paket**, also nie der Ton selbst.
+`-Z root`, weil tcpdump sonst auf den Benutzer `tcpdump` wechselt und nicht in den Zwischenordner schreiben darf. Der Ordner (`mktemp -d`, Rechte 700) wird nach der Auswertung gelöscht, auch bei Abbruch.
+Gleichzeitig läuft `pw-top -b` **als der ursprüngliche Benutzer** (`SUDO_USER` oder `PKEXEC_UID`, `runuser`, `XDG_RUNTIME_DIR`), denn Root sieht die PipeWire-Sitzung des Benutzers nicht.
+**Urteil:** Anmeldung (REGISTER: 200, nur 401 = Zugangsdaten, 403 = abgelehnt oder von der Fritz!Box gesperrt), je Anruf der Ausgang (Antwortcodes übersetzt, besetzt und abgelehnt nur Hinweis, eingehender Anruf ohne Antwort des Programms = Fehler),
+**Ton-Adresse im SDP** (richtig / Adresse einer anderen Schnittstelle wie docker0 mit deren Namen / unbekannt = wohl STUN oder ICE), Codec und **Ton je Richtung** aus den Ports des SDP (Paketzahlen, eine Richtung unter 5 Prozent oder unter 5 Paketen = Fehler,
+unter 70 Prozent = Warnung, unter 50 Paketen kein Urteil). Fehlt der Ton zum Server und lief kein Programm mit Audiostrom, nennt das Urteil `PULSE_LATENCY_MSEC=30` (der Fall aus der Übergabe); lief einer, geht der Hinweis auf Mikrofon und Gerät.
+**Datenschutz:** Der Bericht enthält keine Rufnummern, SIP-Benutzernamen, Call-IDs oder fremden Adressen, nur Zählwerte, Codes, Codec-Namen und die Schnittstelle der eigenen Adressen (Test prüft das). Der Mitschnitt selbst enthält Rufnummern und Benutzernamen und verlässt den Rechner nie.
+**Geprüft:** Die Auswertung an künstlich gebauten Aufnahmen, die das **echte** `tcpdump -r` einliest (Ausgabeformat nicht nachgebaut); die Filter übersetzt `tcpdump -d`. **Nicht geprüft:** die echte Aufnahme mit Root (`-w`, `-Z root`), ein echter Anruf mit Zoiper
+und `pw-top` als Benutzer unter `sudo`: In den Tests ersetzen Attrappen `tcpdump -w`, `ip`, `id`, `getent`, `pw-top` und `runuser`. SIP über TLS (Port 5061) lässt sich nicht lesen (Hinweis). Das Live-System enthält weder `tcpdump` noch PipeWire-Werkzeuge:
+Das Modul prüft das Softphone des laufenden, installierten Linux; die Gegenprobe mit einem eigenen Client im Live-System (`baresip`) ist noch nicht gebaut.
+Tests: `SipAnrufModulTests` (22, brauchen ein installiertes `tcpdump`).
+
 ## Aufbau des Sticks
 
 ```

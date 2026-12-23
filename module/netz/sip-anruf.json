@@ -1,0 +1,112 @@
+{
+  "id": "netz.sip-anruf",
+  "titel": "Internettelefonie (SIP): Testanruf mit Mitschnitt",
+  "gruppe": "Netzwerk",
+  "beschreibung": "Nimmt auf Bestätigung während eines Testanrufs den Verkehr zwischen Rechner und Router auf und sagt im Klartext, wo das Telefonieren scheitert: Anmeldung, Anrufablauf (Antwortcodes), Ton-Adresse im SDP (Docker oder VPN), Codec und vor allem, ob der Ton in beide Richtungen fließt. Wird der Ton zum Server nicht geschickt, werden zugleich die Audioströme des Programms (pw-top) ausgewertet. Braucht Administratorrechte (tcpdump) und Linux. Aufgezeichnet wird nur der Verkehr mit dem Server; vom Ton nur die Paketköpfe. Der Mitschnitt wird nach der Auswertung gelöscht, im Bericht stehen keine Rufnummern und Benutzernamen. Ändert nichts am System.",
+  "schnellpruefung": false,
+  "parameter": [
+    {
+      "name": "server",
+      "frage": "Server des IP-Telefons (Name oder IPv4-Adresse des Routers, z. B. 192.168.178.1 oder fritz.box). Nur Name oder Adresse, keine Zugangsdaten:",
+      "standard": "fritz.box"
+    },
+    {
+      "name": "dauer",
+      "frage": "Wie viele Sekunden soll aufgenommen werden (30 bis 600)?",
+      "standard": "120"
+    },
+    {
+      "name": "bereit",
+      "frage": "Der Testanruf nimmt für die eingestellte Zeit den Netzverkehr zwischen diesem Rechner und dem Server auf. Ablauf:\n  1. Das Softphone ist gestartet und angemeldet.\n  2. Sobald Sie hier „ja“ antworten, beginnt die Aufnahme. Rufen Sie dann mit dem Softphone an (zum Beispiel die Nummer eines Handys oder den Echotest\n     des Routers), nehmen Sie den Anruf an, sprechen Sie etwa 10 Sekunden und legen Sie auf. Sie können auch von einem anderen Telefon anrufen.\n  3. Danach erscheint das Urteil.\nAufgezeichnet wird nur der Verkehr mit dem Server. Vom Ton werden nur die Kopfdaten der Pakete gezählt, der Ton selbst wird nie aufgenommen.\nDer Mitschnitt enthält Rufnummern und SIP-Benutzernamen, liegt nur für Administratoren lesbar im Zwischenspeicher, wird nur ausgewertet und danach gelöscht.\nDer Bericht enthält keine Rufnummern und keine Benutzernamen.\nSoll die Aufnahme jetzt beginnen (ja oder nein)?",
+      "standard": "nein"
+    }
+  ],
+  "schritte": [
+    {
+      "titel": "Testanruf (Windows)",
+      "os": "windows",
+      "befehl": "powershell.exe",
+      "kodierung": "utf8",
+      "argumente": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Write-Output 'NUR_LINUX'"
+      ],
+      "regeln": [
+        {
+          "typ": "enthaelt",
+          "wert": "NUR_LINUX",
+          "status": "Uebersprungen",
+          "meldung": "Den Testanruf mit Mitschnitt gibt es bisher nur für Linux."
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[FEHLER]",
+          "status": "Fehler",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[WARNUNG]",
+          "status": "Warnung",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[OK]",
+          "status": "Ok",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[INFO]",
+          "status": "Info",
+          "meldung": ""
+        }
+      ]
+    },
+    {
+      "titel": "Testanruf mit Mitschnitt",
+      "os": "linux",
+      "befehl": "sh",
+      "argumente": [
+        "{module}/netz/sip-anruf.sh",
+        "{server}",
+        "{dauer}",
+        "{bereit}"
+      ],
+      "admin": true,
+      "timeoutSekunden": 780,
+      "zeigeAusgabe": true,
+      "regeln": [
+        {
+          "typ": "enthaelt",
+          "wert": "[FEHLER]",
+          "status": "Fehler",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[WARNUNG]",
+          "status": "Warnung",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[OK]",
+          "status": "Ok",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[INFO]",
+          "status": "Info",
+          "meldung": ""
+        }
+      ]
+    }
+  ]
+}
