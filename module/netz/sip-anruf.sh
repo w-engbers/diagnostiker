@@ -9,7 +9,8 @@
 # nur für Root lesbaren Ordner und werden nach der Auswertung gelöscht. Im Bericht stehen nur Zählwerte und Urteile
 # (keine Rufnummern, keine Benutzernamen). Es wird nichts verändert.
 #
-# Testhilfe: DIAGNOSTIKER_SIP_MINDAUER (kleinste erlaubte Dauer in Sekunden, Standard 30); Werkzeuge über PATH (in Tests Attrappen).
+# Testhilfen: DIAGNOSTIKER_SIP_MINDAUER (kleinste erlaubte Dauer in Sekunden, Standard 30); DIAGNOSTIKER_SIP_OHNE_AUDIO (keinen Hinweis zu
+# den Audioströmen ausgeben: die Gegenprobe mit eigenem Client hat keine); Werkzeuge über PATH (in Tests Attrappen).
 LC_ALL=C
 export LC_ALL
 SERVER=${1:-fritz.box}
@@ -101,7 +102,7 @@ tcpdump -nn -tt -q -r "$TMP/rtp.pcap" > "$TMP/rtp.txt" 2>/dev/null
 
 info "Aufgenommen wurde auf der Schnittstelle $IF (eigene Adresse $EIGEN) für $DAUER Sekunden, nur der Verkehr mit dem Server."
 python3 -I "$HIER/sip-anruf-auswertung.py" "$TMP/sip.txt" "$TMP/rtp.txt" "$TMP/adressen.txt" "$IP" "$EIGEN" "$TOP" "$DAUER"
-[ "$TOP" = "-" ] && info "Die Audioströme wurden nicht mitgemessen (PipeWire oder die Benutzersitzung war nicht erreichbar: der Diagnostiker muss mit sudo statt als angemeldeter Root gestartet werden)."
+[ "$TOP" = "-" ] && [ -z "$DIAGNOSTIKER_SIP_OHNE_AUDIO" ] && info "Die Audioströme wurden nicht mitgemessen (PipeWire oder die Benutzersitzung war nicht erreichbar: der Diagnostiker muss mit sudo statt als angemeldeter Root gestartet werden)."
 
 rm -rf "$TMP"
 info "Der Mitschnitt wurde gelöscht. Er enthielt Rufnummern und SIP-Benutzernamen, aber keinen Ton."

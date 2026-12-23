@@ -89,6 +89,9 @@ iperf3
 traceroute
 curl
 
+# Internettelefonie: Gegenprobe mit eigenem SIP-Client (netz.sip-gegenprobe), Mitschnitt und Auswertung
+baresip-core tcpdump python3-minimal
+
 # Firmware (non-free-firmware) für WLAN, Bluetooth, Netzwerk, Grafik
 firmware-linux
 firmware-iwlwifi

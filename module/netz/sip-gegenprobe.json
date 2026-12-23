@@ -1,0 +1,127 @@
+{
+  "id": "netz.sip-gegenprobe",
+  "titel": "Internettelefonie (SIP): Gegenprobe mit eigenem Telefon",
+  "gruppe": "Netzwerk",
+  "beschreibung": "Der Diagnostiker meldet sich mit einem eigenen SIP-Client (baresip) am Router an, ruft eine Nummer an (der Angerufene hört etwa 30 Sekunden einen Testton) und wertet den Verkehr wie der Testanruf aus. Klappt das, liegt ein Telefonieproblem an der Software des installierten Systems; klappt es nicht, an Router, Zugangsdaten, Firewall oder Netz. Braucht Administratorrechte, baresip und Linux. Zugangsdaten werden nur zur Laufzeit eingegeben, nur in einer Datei im Zwischenspeicher für Administratoren gehalten und danach gelöscht; im Bericht stehen keine Rufnummern, Benutzernamen oder Kennwörter. Notrufnummern und Nummern mit Zusatzkosten werden nie gewählt. Ändert nichts am System.",
+  "schnellpruefung": false,
+  "parameter": [
+    {
+      "name": "server",
+      "frage": "Server des IP-Telefons (Name oder IPv4-Adresse des Routers, z. B. 192.168.178.1 oder fritz.box). Nur Name oder Adresse, keine Zugangsdaten:",
+      "standard": "fritz.box"
+    },
+    {
+      "name": "dauer",
+      "frage": "Wie viele Sekunden soll der Versuch dauern (30 bis 180)?",
+      "standard": "45"
+    },
+    {
+      "name": "benutzer",
+      "frage": "SIP-Benutzername des IP-Telefons am Router (Eingabe wird nicht angezeigt oder gespeichert):",
+      "geheim": true
+    },
+    {
+      "name": "kennwort",
+      "frage": "Kennwort dieses IP-Telefons (Eingabe wird nicht angezeigt oder gespeichert; ohne Anführungszeichen und Rückwärtsschrägstrich):",
+      "geheim": true
+    },
+    {
+      "name": "ziel",
+      "frage": "Anzurufende Nummer (zum Beispiel eine interne Nummer oder ein eigenes Handy):",
+      "geheim": true
+    },
+    {
+      "name": "bereit",
+      "frage": "Die Gegenprobe ruft mit einem eigenen Telefonprogramm an und nimmt den Verkehr mit dem Router auf. Der Angerufene hört etwa 30 Sekunden einen Testton. Externe Nummern können Verbindungskosten verursachen, interne Nummern des Routers nicht. Notrufnummern und Nummern mit Zusatzkosten werden nicht gewählt. Zugangsdaten bleiben nur im Zwischenspeicher für Administratoren und werden danach gelöscht; bei falschem Kennwort bitte nicht mehrfach wiederholen. Soll die Gegenprobe beginnen (ja oder nein)?",
+      "standard": "nein"
+    }
+  ],
+  "schritte": [
+    {
+      "titel": "Gegenprobe (Windows)",
+      "os": "windows",
+      "befehl": "powershell.exe",
+      "kodierung": "utf8",
+      "argumente": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Write-Output 'NUR_LINUX'"
+      ],
+      "regeln": [
+        {
+          "typ": "enthaelt",
+          "wert": "NUR_LINUX",
+          "status": "Uebersprungen",
+          "meldung": "Die Gegenprobe mit eigenem Telefon gibt es bisher nur für Linux."
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[FEHLER]",
+          "status": "Fehler",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[WARNUNG]",
+          "status": "Warnung",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[OK]",
+          "status": "Ok",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[INFO]",
+          "status": "Info",
+          "meldung": ""
+        }
+      ]
+    },
+    {
+      "titel": "Gegenprobe mit eigenem Telefon",
+      "os": "linux",
+      "befehl": "sh",
+      "argumente": [
+        "{module}/netz/sip-gegenprobe.sh",
+        "{server}",
+        "{dauer}",
+        "{bereit}"
+      ],
+      "admin": true,
+      "timeoutSekunden": 300,
+      "zeigeAusgabe": true,
+      "regeln": [
+        {
+          "typ": "enthaelt",
+          "wert": "[FEHLER]",
+          "status": "Fehler",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[WARNUNG]",
+          "status": "Warnung",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[OK]",
+          "status": "Ok",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[INFO]",
+          "status": "Info",
+          "meldung": ""
+        }
+      ]
+    }
+  ]
+}
