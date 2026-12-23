@@ -47,6 +47,20 @@ Tests: `SipModulTests` (Attrappen für `getent`, `ping`, `ip`, `ss`, `systemctl`
 auch die ufw-Falle. **Noch nicht gebaut:** Testanruf mit Mitschnitt und Zählung der Sprachpakete je Richtung (Root, nach Bestätigung) und die Gegenprobe mit eigenem
 SIP-Client im Live-System. Windows: bisher übersprungen.
 
+## Modul Ruhezustand (`system.ruhezustand`)
+
+Linux (`module/system/ruhezustand.sh`, ohne Administratorrechte, schaltet nichts): Ist der Ruhezustand erlaubt (`sleep.target`/`suspend.target` gesperrt? `CanSuspend` von logind, sonst
+`/sys/power/state`), welcher Schlafmodus (`mem_sleep`: s2idle gegen deep), **wer hält wach** (logind-Sperren der Art `block` mit „sleep“ = Warnung, nur „idle“ = Information,
+die Tastenverwaltung der Sitzung und alle `delay`-Sperren sind normal; dazu die Energieverwaltung der Sitzung per D-Bus `org.freedesktop.PowerManagement`), **was darf wecken**
+(USB-Geräte und Netzwerkkarten mit `power/wakeup=enabled`, Weckalarm der Systemuhr als Warnung), Einstellungen aus `logind.conf`, und aus dem Kernelprotokoll der letzten
+sieben Tage Zahl der Ruhezustände, Dauer des letzten, **sofortiges Wiederaufwachen** (unter 2 Minuten, ab 3 Fällen Warnung) und Meldungen über fehlgeschlagenes Einschlafen.
+Das Protokoll braucht Leserechte (Gruppe `systemd-journal`), sonst steht ein Hinweis da. Am echten Rechner geprüft, auch eine künstliche Sperre
+(`systemd-inhibit --what=sleep …`, Wegwerftest).
+Windows (`ruhezustand.ps1`, UTF-8 mit BOM, Administratorrechte): `powercfg /a`, `/requests`, `/waketimers`, `/devicequery wake_armed`, `/lastwake`. Weil `powercfg` übersetzt ausgibt,
+wertet das Skript nur sprachunabhängige Merkmale aus (Zustandskürzel (S3)/(S0, Markierungen [PROCESS]/[SERVICE]/[DRIVER], Reihenfolge der Abschnitte in `/requests`).
+**Die Windows-Seite ist weder auf einem Windows-Rechner gelaufen noch automatisch getestet** (kein PowerShell hier; getestet ist nur BOM und Manifest-Eintrag): erst am echten Gerät prüfen.
+Tests: `RuhezustandModulTests` (Attrappen für `systemctl`, `busctl`, `journalctl`; nachgebautes `/sys` und `/etc`).
+
 ## Aufbau des Sticks
 
 ```

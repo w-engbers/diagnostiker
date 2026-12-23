@@ -1,0 +1,88 @@
+{
+  "id": "system.ruhezustand",
+  "titel": "Ruhezustand: geht schlafen, wacht auf, wer hält wach?",
+  "gruppe": "System",
+  "beschreibung": "Prüft nur lesend, warum ein Rechner nicht in den Ruhezustand (Standby) geht oder von selbst aufwacht: ist der Ruhezustand erlaubt und welcher Schlafmodus wird benutzt, welche Programme oder Treiber halten ihn wach, welche Geräte und Zeitpläne dürfen ihn wecken, wie oft ging er in den letzten Tagen schlafen und kam sofort wieder, und gibt es Fehler beim Einschlafen. Linux: ohne Administratorrechte (das Systemprotokoll muss lesbar sein). Windows: Administratorrechte nötig (powercfg), die Windows-Seite ist noch nicht an einem echten Windows-Rechner erprobt. Schaltet den Rechner nicht in den Ruhezustand.",
+  "schnellpruefung": false,
+  "schritte": [
+    {
+      "titel": "Ruhezustand (Windows)",
+      "os": "windows",
+      "befehl": "powershell.exe",
+      "kodierung": "utf8",
+      "argumente": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "{module}/system/ruhezustand.ps1"
+      ],
+      "admin": true,
+      "timeoutSekunden": 60,
+      "zeigeAusgabe": true,
+      "regeln": [
+        {
+          "typ": "enthaelt",
+          "wert": "[FEHLER]",
+          "status": "Fehler",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[WARNUNG]",
+          "status": "Warnung",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[OK]",
+          "status": "Ok",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[INFO]",
+          "status": "Info",
+          "meldung": ""
+        }
+      ]
+    },
+    {
+      "titel": "Ruhezustand",
+      "os": "linux",
+      "befehl": "sh",
+      "argumente": [
+        "{module}/system/ruhezustand.sh"
+      ],
+      "timeoutSekunden": 60,
+      "zeigeAusgabe": true,
+      "regeln": [
+        {
+          "typ": "enthaelt",
+          "wert": "[FEHLER]",
+          "status": "Fehler",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[WARNUNG]",
+          "status": "Warnung",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[OK]",
+          "status": "Ok",
+          "meldung": ""
+        },
+        {
+          "typ": "enthaelt",
+          "wert": "[INFO]",
+          "status": "Info",
+          "meldung": ""
+        }
+      ]
+    }
+  ]
+}

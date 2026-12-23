@@ -130,5 +130,5 @@ Stand 13.11.2026: Schritt 1 und 2 erledigt, Schritt 3 im Wesentlichen (Stick-Abb
   (Mikrofonpegel, Testton nach Ansage). (2) Internettelefonie (SIP): **Grundprüfung `netz.sip` gebaut am 23.12.2026**; noch offen sind Testanruf und Gegenprobe. Die Grundprüfung deckt ab: ohne Root (Firewall wirklich an – `ENABLED=` statt `is-active` –,
   Namensauflösung IPv4/IPv6, Lauscher auf UDP 5060, zusätzliche Schnittstellen), danach nach Bestätigung ein Testanruf mit Paketzählung je RTP-Richtung (Root, Mitschnitt
   nach der Auswertung löschen, im Bericht keine Rufnummern oder Benutzernamen), im Live-System als Gegenprobe ein eigener SIP-Client (`baresip`, Zugangsdaten nur zur
-  Laufzeit). (3) Ruhezustand (wer blockiert, was darf wecken; Linux und Windows) und (4) Paketverwaltung (doppelte Quellen, widersprüchliches `Signed-By`, `dpkg --audit`)
+  Laufzeit). (3) Ruhezustand `system.ruhezustand` – gebaut am 23.12.2026 (Linux am Gerät geprüft, Windows-Skript noch nicht auf Windows gelaufen) – und (4) Paketverwaltung (doppelte Quellen, widersprüchliches `Signed-By`, `dpkg --audit`)
   sind unabhängige Folgemodule.
